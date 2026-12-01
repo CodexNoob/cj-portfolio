@@ -28,6 +28,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         cjAiAssistant: resolve(__dirname, 'projects/cj-ai-assistant.html'),
         allProjects: resolve(__dirname, 'projects/index.html'),
+        vaAiTaskAssistant: resolve(__dirname, 'projects/va-ai-task-assistant.html'),
+        ragKnowledgeBaseChatbot: resolve(__dirname, 'projects/rag-knowledge-base-chatbot.html'),
         personalCrm: resolve(__dirname, 'projects/personal-crm.html'),
         devpilot:resolve(__dirname, 'projects/devpilot.html'),
         eventCore:resolve(__dirname, 'projects/event-core.html'),
