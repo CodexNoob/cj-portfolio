@@ -1,6 +1,196 @@
 // Initial theme is set by an inline script in each page's <head> (before first paint).
 
 window.addEventListener('DOMContentLoaded', () => {
+  const welcomeScreen = document.getElementById('welcome-screen');
+  if (welcomeScreen) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      welcomeScreen.remove();
+    } else {
+      const canvas = document.getElementById('welcome-fx');
+      const context = canvas instanceof HTMLCanvasElement ? canvas.getContext('2d') : null;
+      const backgroundElements = Array.from(document.querySelectorAll(
+        '.skip-link, .site-header, main, .site-footer'
+      ));
+      const previousInertState = backgroundElements.map((element) => element.inert);
+
+      document.body.classList.add('welcome-pending');
+      backgroundElements.forEach((element) => { element.inert = true; });
+      document.getElementById('welcome-heading')?.focus({ preventScroll: true });
+
+      if (canvas && context) {
+        const textures = [212, 151].map((hue) => {
+          const texture = document.createElement('canvas');
+          texture.width = 160;
+          texture.height = 160;
+          const textureContext = texture.getContext('2d');
+          if (!textureContext) return texture;
+
+          for (let index = 0; index < 24; index += 1) {
+            const x = 35 + Math.random() * 90;
+            const y = 35 + Math.random() * 90;
+            const radius = 18 + Math.random() * 38;
+            const gradient = textureContext.createRadialGradient(x, y, 0, x, y, radius);
+            gradient.addColorStop(0, `hsla(${hue}, 82%, 64%, 0.2)`);
+            gradient.addColorStop(0.55, `hsla(${hue}, 86%, 55%, 0.09)`);
+            gradient.addColorStop(1, `hsla(${hue}, 90%, 50%, 0)`);
+            textureContext.fillStyle = gradient;
+            textureContext.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+          }
+          return texture;
+        });
+
+        const smoke = [];
+        const start = performance.now();
+        let lastFrame = start;
+        let nextEmission = 0;
+        let frameId = 0;
+        let width = 0;
+        let height = 0;
+
+        const resize = () => {
+          const pixelRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.15 : 1.5);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.round(width * pixelRatio);
+          canvas.height = Math.round(height * pixelRatio);
+          context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        };
+
+        const emitSmoke = (elapsed) => {
+          const centerX = width * 0.5;
+          const centerY = height * 0.5;
+          [0, 1].forEach((side) => {
+            const sourceX = side === 0 ? width * (0.78 + Math.random() * 0.3) : width * Math.random() * 0.24;
+            const sourceY = side === 0 ? height * Math.random() * 0.24 : height * (0.76 + Math.random() * 0.3);
+            const angle = Math.atan2(centerY - sourceY, centerX - sourceX);
+            const velocity = 120 + Math.random() * 110;
+            smoke.push({
+              x: sourceX,
+              y: sourceY,
+              vx: Math.cos(angle) * velocity + (Math.random() - 0.5) * 55,
+              vy: Math.sin(angle) * velocity + (Math.random() - 0.5) * 55,
+              born: elapsed,
+              life: 4.8 + Math.random() * 1.4,
+              size: 55 + Math.random() * Math.min(width, height) * 0.13,
+              seed: Math.random() * Math.PI * 2,
+              direction: side === 0 ? 1 : -1,
+              texture: textures[side]
+            });
+          });
+        };
+
+        const render = (now) => {
+          if (!welcomeScreen.isConnected) {
+            window.cancelAnimationFrame(frameId);
+            window.removeEventListener('resize', resize);
+            return;
+          }
+
+          const elapsed = (now - start) / 1000;
+          const delta = Math.min((now - lastFrame) / 1000, 0.04);
+          lastFrame = now;
+          if (width !== window.innerWidth || height !== window.innerHeight) resize();
+          context.clearRect(0, 0, width, height);
+
+          if (elapsed < 3.45 && elapsed >= nextEmission) {
+            emitSmoke(elapsed);
+            nextEmission = elapsed + 0.055;
+          }
+
+          const centerX = width * 0.5;
+          const centerY = height * 0.5;
+          const orbiting = elapsed > 2.45;
+          for (let index = smoke.length - 1; index >= 0; index -= 1) {
+            const puff = smoke[index];
+            const age = elapsed - puff.born;
+            if (age >= puff.life) {
+              smoke.splice(index, 1);
+              continue;
+            }
+
+            const orbitAngle = puff.seed + elapsed * puff.direction * 1.25;
+            const orbitRadius = Math.min(width, height) * (0.2 + (puff.seed % 1) * 0.15);
+            const targetX = orbiting ? centerX + Math.cos(orbitAngle) * orbitRadius : centerX;
+            const targetY = orbiting ? centerY + Math.sin(orbitAngle) * orbitRadius : centerY;
+            puff.vx += (targetX - puff.x) * delta * (orbiting ? 1.05 : 0.55);
+            puff.vy += (targetY - puff.y) * delta * (orbiting ? 1.05 : 0.55);
+            puff.vx += Math.sin(elapsed * 2.2 + puff.seed) * delta * 19;
+            puff.vy += Math.cos(elapsed * 1.8 + puff.seed) * delta * 19;
+            puff.vx *= Math.pow(0.985, delta * 60);
+            puff.vy *= Math.pow(0.985, delta * 60);
+            puff.x += puff.vx * delta;
+            puff.y += puff.vy * delta;
+
+            const fadeIn = Math.min(age / 0.45, 1);
+            const fadeOut = Math.min((puff.life - age) / 1.1, 1);
+            const opacity = Math.max(0, Math.min(fadeIn, fadeOut)) * 0.7;
+            const expansion = 0.58 + Math.min(age / 2.5, 1) * 0.72;
+            context.globalAlpha = opacity;
+            context.globalCompositeOperation = 'screen';
+            context.drawImage(
+              puff.texture,
+              puff.x - puff.size * expansion / 2,
+              puff.y - puff.size * expansion / 2,
+              puff.size * expansion,
+              puff.size * expansion
+            );
+          }
+
+          const burstAge = elapsed - 5.85;
+          if (burstAge >= 0 && burstAge < 0.22) {
+            context.globalAlpha = 1;
+            context.globalCompositeOperation = 'screen';
+            const flash = 1 - burstAge / 0.22;
+            const coreRadius = Math.min(width, height) * (0.035 + Math.min(burstAge / 0.14, 1) * 0.1);
+            const flashGradient = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, coreRadius);
+            flashGradient.addColorStop(0, `rgba(255,255,255,${flash * 0.84})`);
+            flashGradient.addColorStop(0.24, `rgba(196,232,255,${flash * 0.58})`);
+            flashGradient.addColorStop(0.68, `rgba(87,165,255,${flash * 0.2})`);
+            flashGradient.addColorStop(1, 'rgba(40,120,255,0)');
+            context.fillStyle = flashGradient;
+            context.fillRect(0, 0, width, height);
+          }
+
+          context.globalAlpha = 1;
+          context.globalCompositeOperation = 'source-over';
+          frameId = window.requestAnimationFrame(render);
+        };
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        frameId = window.requestAnimationFrame(render);
+      }
+
+      window.setTimeout(() => {
+        welcomeScreen.classList.add('is-leaving');
+      }, 7150);
+
+      window.setTimeout(() => {
+        welcomeScreen.remove();
+        document.body.classList.remove('welcome-pending');
+        document.body.classList.add('welcome-revealing');
+        backgroundElements.forEach((element, index) => {
+          element.inert = previousInertState[index];
+        });
+      }, 8050);
+
+      window.setTimeout(() => {
+        document.body.classList.remove('welcome-revealing');
+      }, 9750);
+    }
+  }
+
+  const scrollProgress = document.querySelector('.scroll-progress span');
+  if (scrollProgress) {
+    const updateScrollProgress = () => {
+      const scrollable = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      scrollProgress.style.transform = `scaleX(${Math.min(window.scrollY / scrollable, 1)})`;
+    };
+    updateScrollProgress();
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  }
+
   const cinematicCanvases = Array.from(document.querySelectorAll('.cinematic-canvas'));
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (cinematicCanvases.length && !prefersReducedMotion) {
@@ -250,13 +440,12 @@ window.addEventListener('DOMContentLoaded', () => {
   // Typing effect
   const typingEl = document.querySelector('.typing');
   const phrases = [
-    'Full-Stack Web Developer',
+    'AI-Assisted Full-Stack Web Developer',
+    'AI Automation & Workflow Developer',
     'Next.js | React | TypeScript | Tailwind CSS',
-    'Supabase | PostgreSQL | Auth | CRUD workflows',
-    'Building Event Core: hall & event management SaaS',
-    'Playwright testing | Git/GitHub | Vercel | Netlify',
-    'AI tooling when useful, engineering judgment always',
-    'BSIT Graduate | Open to full-stack & frontend roles'
+    'n8n | Google Gemini | Supabase | PostgreSQL',
+    'Telegram | WhatsApp | API Integrations',
+    'Engineering judgment, personally validated'
   ];
   let i = 0, j = 0, deleting = false;
   const speed = { type: 40, erase: 20, delay: 1200 };

@@ -3,19 +3,27 @@
 .automation-intro { max-width: 700px; margin: -8px 0 30px; font-size: 1.05rem; }
 .automation-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); }
 .automation-project-card { overflow: hidden; padding: 0; }
-.automation-cover { min-height: 240px; position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 72% 30%, rgba(111, 91, 255, .38), transparent 30%), radial-gradient(circle at 25% 90%, rgba(43, 195, 184, .25), transparent 35%), linear-gradient(135deg, #121a31, #172a43 60%, #15162c); }
-.automation-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease, opacity .3s ease; }
+.automation-cover { width: 100%; min-height: 240px; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--stroke); background: var(--surface-2); }
+.automation-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease, opacity .3s ease, filter .45s ease; }
 .automation-cover img:not([src]), .automation-cover img[src=""] { display: none; }
 .automation-project-card:hover .automation-cover img { transform: scale(1.045); }
+:root:not([data-theme="light"]) .automation-project-card .automation-cover img { filter: var(--img-filter); }
+:root:not([data-theme="light"]) .automation-project-card:hover .automation-cover img,
+:root:not([data-theme="light"]) .automation-project-card:focus-within .automation-cover img { filter: var(--img-filter-hover); }
 .automation-cover-mark { z-index: 1; width: 82px; height: 82px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 25px; color: #fff; font-size: 2rem; background: linear-gradient(145deg, rgba(120,101,255,.9), rgba(28,195,176,.8)); box-shadow: 0 18px 50px rgba(0,0,0,.3); }
 .status-pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(69, 211, 164, .35); border-radius: 999px; padding: 6px 11px; color: #76e4bb; background: rgba(37, 171, 128, .12); font-size: .73rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
 .automation-cover .status-pill { position: absolute; z-index: 2; top: 16px; right: 16px; backdrop-filter: blur(10px); }
-.automation-card-copy { padding: 24px; }
+.automation-project-card {
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--surface) 92%, var(--accent) 8%), var(--surface));
+}
+.automation-card-copy { width: 100%; padding: 22px 20px 20px; }
 .automation-card-copy .eyebrow { margin: 0 0 8px; }
 .automation-card-subtitle { margin: -7px 0 12px; color: var(--muted, #98a4b8); font-size: .86rem; }
 .automation-card-copy > p:not(.eyebrow):not(.automation-card-subtitle) { line-height: 1.7; }
 .automation-card-copy .tags { margin: 18px 0 20px; }
-.automation-case-study { overflow: clip; }
+.automation-case-study { overflow-x: clip; }
 .automation-hero { padding-top: 48px; }
 .automation-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); align-items: center; gap: clamp(32px, 7vw, 88px); }
 .automation-hero-copy .project-back { margin-bottom: 28px; }

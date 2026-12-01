@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+    <script>document.documentElement.setAttribute("data-theme","light");</script>
     <title>Event Core - Project | Charles John Duot</title>
     <meta name="description"
         content="Event Core project details: a multi-module hall and event management SaaS platform built with Next.js, React, TypeScript, Tailwind CSS, Supabase/PostgreSQL, and Playwright." />
@@ -31,7 +31,7 @@
 
     <header class="site-header">
         <div class="container nav">
-            <a class="logo" href="../index.html" aria-label="Charles, Full-Stack Developer - home">
+            <a class="logo" href="../index.html" aria-label="Charles John Duot, home">
         <svg class="logo-mark" viewBox="596 215 434 322" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="logoBody" x1="0" y1="0" x2="1" y2="0">
@@ -61,8 +61,8 @@
           </g>
         </svg>
         <span class="logo-type">
-          <span class="logo-text">Charles</span>
-          <span class="logo-tag">Full-Stack Developer</span>
+          <span class="logo-text">Charles John Duot</span>
+          <span class="logo-tag">Full-Stack &amp; AI Automation</span>
         </span>
       </a>
             <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -88,8 +88,10 @@
         <section class="section project-hero">
             <div class="container grid-2 reveal-on-scroll">
                 <div class="project-copy">
-                    <a href="../index.html#projects" class="btn project-back"
-                        aria-label="Back to projects">&larr; Projects</a>
+                    <a href="index.html" class="btn project-back">
+                        <span class="project-back-icon" aria-hidden="true">&larr;</span>
+                        <span>All projects</span>
+                    </a>
                     <h1 class="project-title">Event Core</h1>
                     <p class="kicker">Hall &amp; event management SaaS platform for a New York-based client.</p>
 

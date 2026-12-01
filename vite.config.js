@@ -38,6 +38,16 @@ export default defineConfig({
         resumeaiBuilder: resolve(__dirname, 'projects/resumeai-builder.html'),
         starlegendsRodriguez: resolve(__dirname, 'projects/starlegends-rodriguez.html'),
       },
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/three/')) {
+            return 'three-vendor';
+          }
+          if (id.includes('/node_modules/gsap/')) {
+            return 'gsap-vendor';
+          }
+        },
+      },
     },
   },
 });

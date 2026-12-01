@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Personal CRM, a client and practice management platform for tax and accounting firms.">
   <title>Personal CRM | Charles John Duot</title>
-  <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+  <script>document.documentElement.setAttribute("data-theme","light");</script>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="icon" href="../public/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+  <div class="bg-tech" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="logo" href="../index.html#home" aria-label="Charles, Full-Stack Developer - home">
+      <a class="logo" href="../index.html#home" aria-label="Charles John Duot, home">
         <svg class="logo-mark" viewBox="596 215 434 322" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="logoBody" x1="0" y1="0" x2="1" y2="0">
@@ -34,7 +36,7 @@
             <polyline points="712,348 667,377 712,406" /><line x1="790" y1="330" x2="748" y2="426" /><polyline points="826,348 871,377 826,406" />
           </g>
         </svg>
-        <span class="logo-type"><span class="logo-text">Charles</span><span class="logo-tag">Full-Stack Developer</span></span>
+        <span class="logo-type"><span class="logo-text">Charles John Duot</span><span class="logo-tag">Full-Stack &amp; AI Automation</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
         <span class="bar"></span><span class="bar"></span>
@@ -51,7 +53,10 @@
     <section class="section project-hero">
       <div class="container grid-2 reveal-on-scroll">
         <div class="project-copy">
-          <a href="../index.html#projects" class="btn project-back" aria-label="Back to projects">&larr; Projects</a>
+          <a href="index.html" class="btn project-back">
+            <span class="project-back-icon" aria-hidden="true">&larr;</span>
+            <span>All projects</span>
+          </a>
           <h1 class="project-title">Personal CRM</h1>
           <p class="kicker">A connected workspace for tax and accounting firms.</p>
           <p class="muted">Personal CRM brings client relationships and everyday firm operations into one place, helping teams manage work from first inquiry through ongoing service.</p>
