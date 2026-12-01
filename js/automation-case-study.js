@@ -13,11 +13,12 @@ const publishedWorkflowLinks = document.querySelectorAll('[data-published-workfl
 const whatsappLink = document.querySelector('[data-project-whatsapp]');
 const projectImages = document.querySelectorAll('[data-project-image]');
 const zoomableImages = document.querySelectorAll('.automation-cover-image, .project-image-slot img:not([data-workflow-image])');
+const isRagProject = project?.slug === 'rag-knowledge-base-chatbot';
 let lastLightboxTrigger = null;
 let previousBodyOverflow = '';
 
 const openImageLightbox = (image) => {
-  if (!lightbox || !lightboxImage || !image || image.hidden) return;
+  if (!lightbox || !lightboxImage || !image || image.hidden || (isRagProject && image.dataset.projectImage === 'whatsapp')) return;
   lastLightboxTrigger = image;
   lightboxImage.src = image.currentSrc || image.src;
   lightboxImage.alt = image.alt || 'Full-size project image';
@@ -35,6 +36,7 @@ if (project) {
   if (workflowImage) {
     if (!workflowImage.getAttribute('src')) workflowImage.src = project.workflowImage;
     const showWorkflow = () => {
+      workflowImage.alt = project.workflowImageAlt || `${project.title} complete automation workflow`;
       workflowOpen.hidden = false;
       workflowMissing.hidden = true;
       workflowLink.hidden = false;
@@ -94,6 +96,7 @@ if (project) {
 if (lightbox && workflowOpen) {
   workflowOpen.addEventListener('click', () => openImageLightbox(workflowImage));
   zoomableImages.forEach((image) => {
+    if (isRagProject && image.dataset.projectImage === 'whatsapp') return;
     image.tabIndex = 0;
     image.setAttribute('role', 'button');
     image.setAttribute('aria-label', `Open full-size image: ${image.alt || 'project image'}`);

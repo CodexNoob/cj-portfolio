@@ -2,7 +2,8 @@
 
 window.addEventListener('DOMContentLoaded', () => {
   const cinematicCanvases = Array.from(document.querySelectorAll('.cinematic-canvas'));
-  if (cinematicCanvases.length) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (cinematicCanvases.length && !prefersReducedMotion) {
     const startCinematic = () => {
       import('./cinematic-scenes.js')
         .then(({ initCinematicStage }) => {

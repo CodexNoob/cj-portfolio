@@ -10,7 +10,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "images:automation": "node scripts/optimize-automation-images.mjs",
+    "test": "npm run build && node scripts/portfolio-smoke-check.mjs"
   },
   "engines": {
     "node": ">=20",

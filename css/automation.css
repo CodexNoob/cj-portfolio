@@ -163,6 +163,10 @@
 .rag-command-card { margin-top: 20px; padding: 20px; }
 .rag-whatsapp-visual { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .rag-whatsapp-visual .project-image-slot { width: 100%; }
+.rag-whatsapp-evidence { width: 100%; min-height: 300px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(24px, 4vw, 40px); border: 1px solid rgba(133,149,180,.2); border-radius: 20px; background: radial-gradient(circle at 100% 0, rgba(42,190,115,.12), transparent 40%), var(--card, rgba(255,255,255,.035)); }
+.rag-whatsapp-evidence-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 17px; border-radius: 15px; color: #67d99e; background: rgba(46,184,111,.1); font-size: 1.45rem; }
+.rag-whatsapp-evidence strong { font-size: 1.08rem; }
+.rag-whatsapp-evidence p { max-width: 520px; margin-bottom: 0; color: var(--muted, #98a4b8); line-height: 1.7; }
 .rag-whatsapp-button { align-self: center; }
 .rag-whatsapp-button[hidden] { display: none; }
 .rag-hero-whatsapp-button { justify-self: center; margin-top: 16px; }
@@ -189,6 +193,8 @@
 [data-theme="light"] .rag-feature-copy p, [data-theme="light"] .rag-numbered-list,
 [data-theme="light"] .rag-channel-copy p, [data-theme="light"] .rag-highlight-card p { color: #536075; }
 [data-theme="light"] .rag-format-list span { color: #5546ae; border-color: rgba(85,70,174,.23); background: rgba(85,70,174,.06); }
+[data-theme="light"] .rag-whatsapp-evidence p { color: #536075; }
+[data-theme="light"] .rag-whatsapp-evidence-icon { color: #12804b; background: rgba(18,128,75,.08); }
 [data-theme="light"] .rag-image-placeholder { background: radial-gradient(circle at 50% 0, rgba(112,96,235,.1), transparent 62%), #171b29; }
 [data-theme="light"] .rag-cta-actions > .btn:not(.primary) { color: #38445b; border-color: rgba(75,88,115,.3); background: rgba(255,255,255,.7); }
 [data-theme="light"] .workflow-frame { background: #151a27; }
