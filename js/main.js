@@ -3,8 +3,14 @@
 window.addEventListener('DOMContentLoaded', () => {
   const welcomeScreen = document.getElementById('welcome-screen');
   if (welcomeScreen) {
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+    const sameOriginReferrer = document.referrer
+      ? new URL(document.referrer).origin === window.location.origin
+      : false;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    if (sameOriginReferrer && navigationType !== 'reload') {
+      welcomeScreen.remove();
+    } else if (prefersReducedMotion) {
       welcomeScreen.remove();
     } else {
       const canvas = document.getElementById('welcome-fx');

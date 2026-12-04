@@ -1949,6 +1949,10 @@ body.welcome-revealing #main {
   margin: 8px 0 32px;
 }
 
+.all-projects .cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
 .projects-more .btn i {
   margin-left: 8px;
   font-size: 0.8em;

@@ -91,7 +91,7 @@ export const automationProjects = [
     futureImprovements: ['Document management dashboard', 'Document deletion and re-indexing', 'Additional document formats', 'Advanced access control and granular permissions', 'Document version management', 'Retrieval analytics', 'Additional messaging integrations', 'Enhanced citation display'],
     telegramUrl: '',
     demoUrl: '',
-    whatsappUrl: 'https://web.whatsapp.com/send?phone=15552105750',
+    whatsappUrl: 'https://api.whatsapp.com/send?phone=15552105750',
     workflowUrl: 'https://charlesduot1202.app.n8n.cloud/workflow/TMPZ8CFd97ICdVC8',
     workflowNodes: 36,
     executions: 214,
