@@ -1,10 +1,15 @@
-// Initial theme is set by an inline script in each page's <head> (before first paint).
+// /theme-init.js sets the saved or system theme before each page's first paint.
 
 window.addEventListener('DOMContentLoaded', () => {
   const welcomeScreen = document.getElementById('welcome-screen');
   if (welcomeScreen) {
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+    const sameOriginReferrer = document.referrer
+      ? new URL(document.referrer).origin === window.location.origin
+      : false;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+
+    if ((sameOriginReferrer && navigationType !== 'reload') || prefersReducedMotion) {
       welcomeScreen.remove();
     } else {
       const canvas = document.getElementById('welcome-fx');
@@ -305,23 +310,25 @@ window.addEventListener('DOMContentLoaded', () => {
   const navMenu = document.querySelector('.nav-menu');
   const navClose = document.querySelector('.nav-close');
   if (navToggle && navMenu) {
+    const closeMenu = () => {
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.classList.remove('open');
+    };
+
     navToggle.addEventListener('click', () => {
       const open = navMenu.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(open));
       navToggle.classList.toggle('open', open);
     });
-    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.classList.remove('open');
-    }));
-    if (navClose) {
-      navClose.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.classList.remove('open');
-      });
-    }
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    if (navClose) navClose.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+        closeMenu();
+        navToggle.focus();
+      }
+    });
   }
 
   // Keep the primary navigation in sync with the section in view.
@@ -345,7 +352,7 @@ window.addEventListener('DOMContentLoaded', () => {
     sectionTargets.forEach((section) => sectionObserver.observe(section));
   }
 
-  const scrollToSection = (id, behavior = 'smooth') => {
+  const scrollToSection = (id, behavior = prefersReducedMotion ? 'auto' : 'smooth') => {
     const el = document.querySelector(id);
     if (!el) return false;
 
@@ -423,11 +430,10 @@ window.addEventListener('DOMContentLoaded', () => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-        } else {
-          entry.target.classList.remove('visible');
+          observer.unobserve(entry.target);
         }
       });
-    });
+    }, { rootMargin: '0px 0px -8% 0px' });
 
     revealItems.forEach((el) => {
       el.classList.add('reveal-pending');
@@ -437,42 +443,10 @@ window.addEventListener('DOMContentLoaded', () => {
     revealItems.forEach((el) => el.classList.add('visible'));
   }
 
-  // Typing effect
-  const typingEl = document.querySelector('.typing');
-  const phrases = [
-    'AI-Assisted Full-Stack Web Developer',
-    'AI Automation & Workflow Developer',
-    'Next.js | React | TypeScript | Tailwind CSS',
-    'n8n | Google Gemini | Supabase | PostgreSQL',
-    'Telegram | WhatsApp | API Integrations',
-    'Engineering judgment, personally validated'
-  ];
-  let i = 0, j = 0, deleting = false;
-  const speed = { type: 40, erase: 20, delay: 1200 };
-  function tick() {
-    if (!typingEl) return;
-    const current = phrases[i];
-    if (!deleting) {
-      typingEl.textContent = current.slice(0, j++);
-      if (j > current.length) {
-        deleting = true;
-        setTimeout(tick, speed.delay);
-        return;
-      }
-    } else {
-      typingEl.textContent = current.slice(0, j--);
-      if (j < 0) {
-        deleting = false; i = (i + 1) % phrases.length; j = 0;
-      }
-    }
-    setTimeout(tick, deleting ? speed.erase : speed.type);
-  }
-  if (typingEl) { tick(); }
-
   // Subtle 3D hero tilt
   const heroStage = document.querySelector('[data-tilt-card]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (heroStage && !reduceMotion) {
+  if (heroStage && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const resetTilt = () => {
       heroStage.style.setProperty('--tilt-x', '0deg');
       heroStage.style.setProperty('--tilt-y', '0deg');

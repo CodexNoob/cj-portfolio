@@ -29,8 +29,13 @@ for (const project of automationProjects) {
 }
 
 const homepage = await read('index.html');
+assert.ok(homepage.includes('id="welcome-screen"'), 'Homepage welcome splash is missing');
 assert.ok(homepage.includes('data-automation-project-cards'), 'Homepage automation card container is missing');
 assert.ok(homepage.includes('js/automation-cards.js'), 'Shared automation card renderer is not loaded');
+const mainScript = await read('js/main.js');
+assert.ok(mainScript.includes("getElementById('welcome-screen')"), 'Homepage welcome splash is not initialized');
+const stylesheet = await read('css/style.css');
+assert.ok(stylesheet.includes('.welcome-screen {'), 'Homepage welcome splash styles are missing');
 
 const renderer = await read('js/automation-cards.js');
 assert.ok(renderer.includes('automationProjects.map'), 'Automation cards are not rendered from centralized project data');

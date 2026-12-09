@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <script>document.documentElement.setAttribute("data-theme","light");</script>
+  <script src="/theme-init.js"></script>
   <title>Charles John Duot - Full-Stack &amp; AI Automation Developer</title>
   <meta name="description"
     content="Portfolio of Charles John Duot, a full-stack web and AI automation developer building web apps, RAG systems, AI assistants, and connected workflows." />
@@ -39,7 +39,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/automation.css" />
@@ -137,11 +138,11 @@
           <span class="logo-tag">Full-Stack &amp; AI Automation</span>
         </span>
       </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-navigation">
         <span class="bar"></span>
         <span class="bar"></span>
       </button>
-      <nav class="nav-menu" aria-label="Primary">
+      <nav class="nav-menu" id="primary-navigation" aria-label="Primary">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#automation-projects">Automation</a>
@@ -162,25 +163,20 @@
         <div class="hero-copy reveal-on-scroll">
           <p class="eyebrow">Available for remote development</p>
           <p class="hero-roles" aria-label="Professional roles">
-            <span>Full-Stack Developer</span>
-            <i aria-hidden="true"></i>
-            <span>AI Automation Developer</span>
+            Full-stack development <i aria-hidden="true"></i> AI-powered workflows
           </p>
-          <h1 class="headline">Building Intelligent Digital Experiences.</h1>
-          <p class="kicker">
-            <span class="sr-only">AI-Assisted Full-Stack Web Developer | AI Automation & Workflow Developer</span>
-            <span class="typing" aria-hidden="true">AI-Assisted Full-Stack Web Developer | AI Automation & Workflow Developer</span>
-          </p>
+          <h1 class="headline">I build thoughtful web products and intelligent workflows.</h1>
+          <p class="kicker">From the first interface to the systems behind it.</p>
           <p>
-            I build modern web applications and AI-powered automation systems that help businesses work smarter,
-            simplify operations, and turn ideas into practical solutions.
+            I turn complex business needs into clear, reliable web experiences—from full-stack applications to AI
+            automations that make everyday work simpler.
           </p>
           <div class="cta">
-            <a class="btn ghost" href="#contact">Contact Me</a>
-            <button id="view-resume-btn" class="btn primary" type="button" aria-haspopup="dialog"
+            <a class="btn primary" href="#projects">Explore selected work <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <button id="view-resume-btn" class="btn ghost" type="button" aria-haspopup="dialog"
               aria-controls="resume-modal">
               <i class="fas fa-eye" aria-hidden="true"></i>
-              <span>View Resume</span>
+              <span>View résumé</span>
             </button>
           </div>
           <div class="stats">
@@ -202,10 +198,10 @@
           </p>
         </div>
         <div class="hero-art reveal-on-scroll delay-1">
-          <div class="hero-stage" data-tilt-card aria-label="Animated portfolio interface preview">
+          <div class="hero-stage" data-tilt-card aria-label="Portrait of Charles John Duot">
             <div class="stage-depth stage-depth-one" aria-hidden="true"></div>
             <div class="stage-depth stage-depth-two" aria-hidden="true"></div>
-            <img src="assets/images/profile.jpg" alt="Charles John Duot" class="hero-profile-image" />
+            <img src="assets/images/profile.jpg" alt="Portrait of Charles John Duot" class="hero-profile-image" />
             <div class="hero-orbit-label hero-orbit-label-top" aria-hidden="true"><span>Next.js</span></div>
             <div class="hero-orbit-label hero-orbit-label-bottom" aria-hidden="true"><span>n8n + AI</span></div>
           </div>
@@ -272,8 +268,37 @@
     <!-- Skills & Tools -->
     <section class="section" id="skills">
       <div class="container reveal-on-scroll">
-        <h2>Skills & Tools</h2>
-        <p class="muted skills-intro">A practical toolkit for building web products, testing reliable interfaces, and connecting AI-powered workflows.</p>
+        <p class="eyebrow">What I bring</p>
+        <h2>Skills &amp; tools</h2>
+        <p class="muted skills-intro">A focused mix of product engineering, practical AI, and reliable delivery.</p>
+        <div class="expertise-grid">
+          <article class="expertise-card">
+            <span class="expertise-index">01</span>
+            <h3>Product interfaces</h3>
+            <p>Responsive, accessible experiences for real users and complex workflows.</p>
+            <div class="tags"><span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span></div>
+          </article>
+          <article class="expertise-card">
+            <span class="expertise-index">02</span>
+            <h3>Full-stack systems</h3>
+            <p>Connected application features, data models, authentication, and permissions.</p>
+            <div class="tags"><span>Supabase</span><span>PostgreSQL</span><span>APIs</span><span>RLS</span></div>
+          </article>
+          <article class="expertise-card">
+            <span class="expertise-index">03</span>
+            <h3>AI &amp; automation</h3>
+            <p>Useful workflows that connect language models, business data, and everyday tools.</p>
+            <div class="tags"><span>n8n</span><span>Gemini</span><span>RAG</span><span>Integrations</span></div>
+          </article>
+          <article class="expertise-card">
+            <span class="expertise-index">04</span>
+            <h3>Quality &amp; delivery</h3>
+            <p>Thoughtful testing and steady collaboration from implementation through deployment.</p>
+            <div class="tags"><span>Playwright</span><span>GitHub</span><span>Vercel</span><span>Netlify</span></div>
+          </article>
+        </div>
+        <details class="skills-inventory">
+          <summary>Explore the full skills and tools inventory</summary>
         <div class="skill-grid">
           <div class="skill-group">
             <h3 class="section-subtitle"><span class="skill-group-icon" aria-hidden="true"><i class="fas fa-laptop-code"></i></span>Frontend</h3>
@@ -444,32 +469,36 @@
           <span class="chip"><img src="assets/images/monday-logo.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><span
               class="tool-name">monday.com</span></span>
         </div>
+        </details>
       </div>
     </section>
 
     <!-- Projects -->
     <section class="section" id="projects">
       <div class="container reveal-on-scroll">
-        <h2>Projects</h2>
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects built to solve real problems</h2>
+        <p class="muted projects-intro">A closer look at products, platforms, and workflows I’ve helped bring to life.</p>
         <div class="cards portfolio-project-grid">
-          <article class="card project-card project-card-featured">
+          <article class="card project-card">
             <div class="project-preview">
               <img src="assets/images/event-core-card.webp" alt="Event Core landing page with the hall management dashboard preview" loading="lazy" decoding="async">
             </div>
             <p class="project-card-meta"><span>Full-Stack SaaS</span><span>Featured</span></p>
             <h3>Event Core</h3>
-            <p>Multi-module hall and event management SaaS platform: bookings, calendar availability, kitchen
-              production, dining and seating, hall layouts, billing, reports, vendors, staff roles, and permissions.</p>
+            <p>A connected operations platform for venue teams, bringing bookings, event calendars, kitchen production,
+              seating, billing, and staff permissions into one product.</p>
             <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span><span>Playwright</span></div>
             <a class="project-card-link" href="projects/event-core.html" target="_self" rel="noopener">View case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
           </article>
-          <article class="card project-card project-card-featured-secondary">
+          <article class="card project-card">
             <div class="project-preview">
               <img src="assets/images/personal-crm-overview.png" alt="Personal CRM public landing page introducing the accounting practice platform" loading="lazy" decoding="async">
             </div>
             <p class="project-card-meta"><span>Practice Management</span><span>CRM</span></p>
             <h3>Personal CRM</h3>
-            <p>A practice management CRM for tax and accounting firms, bringing clients, leads, engagements, tasks, documents, secure messaging, e-signatures, a client portal, and billing together.</p>
+            <p>A practice management workspace for accounting firms, connecting client records, engagements, documents,
+              secure messaging, e-signatures, portal access, and billing.</p>
             <div class="tags"><span>CRM</span><span>Client Portal</span><span>Workflow Management</span></div>
             <a class="project-card-link" href="projects/personal-crm.html" target="_self" rel="noopener">View case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
           </article>
@@ -604,25 +633,35 @@
     <!-- Education & Certifications -->
     <section class="section" id="education">
       <div class="container reveal-on-scroll">
-        <h2>Education & Certifications</h2>
+        <p class="eyebrow">Learning &amp; credentials</p>
+        <h2>Education &amp; certifications</h2>
         <div class="timeline">
-          <div class="timeline-item">
-            <span class="time">July 2025<br>GWA 1.5<br>Philippine scale, 1.0 = highest</span>
+          <article class="timeline-item education-item">
+            <div class="education-date">
+              <span class="time">July 2025</span>
+              <span class="education-level">Bachelor’s degree</span>
+            </div>
             <div class="content">
               <h3>Bachelor of Science in Information Technology (BSIT)</h3>
               <p class="timeline-meta">Colegio de Montalban &middot; Rodriguez, Rizal, Philippines</p>
             </div>
-          </div>
-          <div class="timeline-item">
-            <span class="time">March 2020<br>GWA 1.75</span>
+          </article>
+          <article class="timeline-item education-item">
+            <div class="education-date">
+              <span class="time">March 2020</span>
+              <span class="education-level">Senior high school</span>
+            </div>
             <div class="content">
               <h3>Information Communication Technology (ICT)</h3>
               <p class="timeline-meta">Asian Institute of Computer Studies &middot; Rodriguez, Rizal, Philippines</p>
             </div>
-          </div>
+          </article>
         </div>
-        <h3 class="section-subtitle">Certifications</h3>
-        <ul class="cert-list">
+        <div class="certification-heading">
+          <p class="eyebrow">Professional development</p>
+          <h3>Certification</h3>
+        </div>
+        <ul class="cert-list certification-list">
           <li>
             <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Flip certification card">
               <div class="flip-inner">
@@ -642,6 +681,12 @@
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="certification-copy">
+              <span class="certification-type">CompTIA A+</span>
+              <h4>Core 1</h4>
+              <p>Foundational skills in hardware, networking, mobile devices, virtualization, and troubleshooting.</p>
+              <span class="certification-hint">Select the badge to learn more</span>
             </div>
           </li>
         </ul>
