@@ -24,7 +24,7 @@ Portfolio/
 ├─ css/
 │  └─ style.css               # global styles (theme, layout, components, project-page utilities)
 ├─ js/
-│  └─ main.js                 # nav, theme toggle, typing effect, scroll reveal
+│  └─ main.js                 # navigation, theme toggle, scroll progress/reveal, image lightbox
 ├─ assets/
 │  ├─ Charles_John_Duot_Resume.pdf
 │  └─ images/                 # profile, project cards, tool icons
@@ -48,8 +48,7 @@ npm run images   # convert large PNG/JPG in assets/images to WebP (max 1400px wi
 ## Editing content
 
 - **Hero / About / Experience / Education** — edit the sections in `index.html`.
-- **Typing tagline** — `phrases` array in `js/main.js`.
-- **Skills & Tools** — chip groups under `#skills` in `index.html`.
+- **Skills & Tools** — update the featured capability cards or expand the full inventory under `#skills` in `index.html`.
 - **Projects** — add a card under `#projects` in `index.html`, create `projects/<slug>.html` (copy an existing page), add a preview image in `assets/images/`, and register the page in `vite.config.js` under `rollupOptions.input`.
 - **Images** — drop PNG/JPG into `assets/images/`, run `npm run images`, and reference the generated `.webp` in HTML with `loading="lazy"`.
 - **Site URL** — the canonical, Open Graph, and JSON-LD tags in `index.html` point at `https://charlesjohnduot.netlify.app/`; search-and-replace that when the domain changes.
